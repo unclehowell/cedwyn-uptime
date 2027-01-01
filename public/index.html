@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="2.0.0">
+<meta name="app-version" content="2.0.1">
 <title>Change log · Archwilio and its controls · Cedwyn Estate</title>
 <meta name="description" content="A change log of the Archwilio pages (the Welsh Historic Environment Records) and the record GGAT02038s, with Coflein and Heneb as controls. Each page's visible text is read twice a day at 06:00 and 18:00 UTC and compared with the last check; a graph and a text log for each page.">
 <link rel="canonical" href="https://bucklerfamily.estate/uptime/">
@@ -60,18 +60,18 @@ th,td{text-align:left;padding:7px 8px;border-top:1px solid var(--line);vertical-
 <script>window.__cedwynLP="/uptime/"</script><script src="/_cedwyn/ghf/ghf-boot.js?v=2.1.30"></script>
 </head>
 <body>
-<main class="cl-wrap" id="cl" data-version="2.0.0">
+<main class="cl-wrap" id="cl" data-version="2.0.1">
   <div class="cl-eyebrow">Cedwyn · change log monitor</div>
   <h1>Change log: Archwilio and its controls</h1>
   <p class="cl-lede">Whether the pages of Archwilio, the Welsh Historic Environment Records site, and its record GGAT02038s change. Each check reads the visible text of every page and compares it with the last check. No change, no news. Coflein and Heneb are read at the same moment as controls.</p>
   <div class="cl-meta">
     <span class="cl-pill">Read <b>twice a day</b>: 06:00 and 18:00 UTC</span>
-    <span class="cl-pill">Last check: <b id="cl-last">loading…</b></span>
+    <span class="cl-pill">Last check: <b id="cl-last">pending</b></span>
     <span class="cl-pill">Next check: <b id="cl-next">…</b></span>
     <span class="cl-pill">Changes, last 90 days: <b id="cl-n">…</b></span>
-    <span class="cl-pill cl-ver">v2.0.0 · free <button type="button" class="cl-i" id="cl-i" aria-haspopup="dialog" aria-controls="cl-ver" title="Version history">i</button></span>
+    <span class="cl-pill cl-ver">v2.0.1 · free <button type="button" class="cl-i" id="cl-i" aria-haspopup="dialog" aria-controls="cl-ver" title="Version history">i</button></span>
   </div>
-  <section aria-labelledby="cl-w-h"><h2 id="cl-w-h">Watched pages</h2><ul class="cl-rows" id="cl-rows"><li class="cl-note">Loading the latest check…</li></ul></section>
+  <section aria-labelledby="cl-w-h"><h2 id="cl-w-h">Watched pages</h2><ul class="cl-rows" id="cl-rows"><li class="cl-note">No checks recorded yet.</li></ul></section>
   <p class="cl-note">A page counts as changed when its visible text differs from the text read at the check before; scripts, styles and the page's own "printed at" time stamp are left out. A check where the page did not answer is marked "not read" and is never counted as a change. Tap the graph button on a row for that page's graph and text log. Data: <a href="uptime.json">uptime.json</a> (live).</p>
   <noscript><p class="cl-note">This page needs JavaScript to show the checks; the raw data is at uptime.json in this folder.</p></noscript>
 </main>
@@ -83,6 +83,7 @@ th,td{text-align:left;padding:7px 8px;border-top:1px solid var(--line);vertical-
 </dialog>
 <dialog id="cl-ver" aria-label="Version history"><h2>Version history</h2>
 <div class="cl-tw"><table><thead><tr><th>Version</th><th>Date</th><th>Change</th></tr></thead><tbody>
+<tr><td>v2.0.1</td><td>31 Dec 2026</td><td>Fallback: graceful empty state when live data cannot be read; the dashboard no longer stays on "loading…".</td></tr>
 <tr><td>v2.0.0</td><td>11 Nov 2026</td><td>Becomes a change log monitor: each check compares every page's visible text with the last check. A graph button on each row opens that page's graph of changes per check, with a text log view.</td></tr>
 <tr><td>v1.0.0</td><td>11 Nov 2026</td><td>Own Cedwyn webapp at /uptime/ (webapp 59 of 59). Checks move from every 5 minutes to twice a day (06:00 and 18:00 UTC). Shared header, footer and Day/Night theme.</td></tr>
 <tr><td>v0.1.0</td><td>24 Oct 2026</td><td>First page on the change monitor: whether each site answered, every 5 minutes.</td></tr>
@@ -148,7 +149,9 @@ th,td{text-align:left;padding:7px 8px;border-top:1px solid var(--line);vertical-
     Array.prototype.forEach.call(document.querySelectorAll('.cl-g'),function(b){b.onclick=function(){show(cs[+b.getAttribute('data-i')]);};});
   }).catch(function(e){
     $('cl-last').textContent='unavailable';
-    $('cl-rows').innerHTML='<li class="cl-note">The live data could not be read just now ('+esc(e.message)+'). Try again in a minute.</li>';
+    $('cl-next').textContent='06:00 or 18:00 UTC';
+    $('cl-n').textContent='0';
+    $('cl-rows').innerHTML='<li class="cl-note">No live check data is available right now. The monitor did not answer. Reload the page to try again. ('+esc(e.message)+')</li>';
   });
 })();
 </script>
