@@ -18,3 +18,10 @@ site 20182 and Heneb read at the same moment as controls. No change, no news: a 
 - The old addresses `watch.bucklerfamily.estate/uptime`, `/uptime/`, `/uptime.html` and `/uptime.json` answer 301 straight to this page / JSON.
 
 — Sion's Tab agent
+
+## Fallback (v2.0.1)
+If the live data cannot be read, the page shows an empty state ("No live check data is available right now") instead of staying on "loading…". The page does not retry by itself: reload the page to try again. No live data is invented; the next successful check fills the dashboard when the page is loaded again.
+
+## Agent rules
+
+See `agent.md` for the SOP for this repo, the WebMCP guardrails, and the rollback plan for this release.
